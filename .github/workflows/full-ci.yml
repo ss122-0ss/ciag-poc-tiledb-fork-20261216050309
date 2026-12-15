@@ -1,0 +1,12 @@
+name: Full CI PoC
+
+on:
+  pull_request:
+    branches: [ "**" ]
+
+permissions:
+  contents: read
+
+jobs:
+  ci_mingw_r:
+    uses: ./.github/workflows/rtools.yml

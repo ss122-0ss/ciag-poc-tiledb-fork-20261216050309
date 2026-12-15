@@ -1,0 +1,18 @@
+name: rtools PoC
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Set variables
+        id: get-values
+        shell: bash
+        run: |
+          release_hash=$( echo ${{ github.sha }} | cut -c-7 - )
+          ref=${{ github.head_ref || github.ref_name }}
+          echo "release_version=${ref##*/}-$release_hash" >> "$GITHUB_OUTPUT"
+      - name: Show
+        run: echo "version=${{ steps.get-values.outputs.release_version }}"
